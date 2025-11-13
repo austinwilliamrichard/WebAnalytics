@@ -1,0 +1,85 @@
+https://www.geeksforgeeks.org/data-science/introduction-to-data-science/
+https://www.geeksforgeeks.org/machine-learning/machine-learning/
+
+machine learning, data science
+
+https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam  Abdul kalam
+
+
+
+
+
+
+
+
+
+
+
+Project Summary — "SOURCE SENSE AI" is a Streamlit app that ingests websites, YouTube links, PDFs, or raw text, produces a topic-focused AI analysis, builds a knowledge graph, provides a topic-restricted conversational chatbot, and exports professional PDF/JSON reports. Key components and behavior:
+
+Purpose & inputs: Multi-source research/insight engine — accepts website URLs, YouTube video URLs, uploaded PDFs, or plain text and runs a focused analysis based on user-supplied "focus topics". 
+
+enhanced_app
+
+Major modules / classes:
+
+MultiSourceLoader — loads & chunks content from web, PDF, YouTube (tries multiple extraction strategies and fallbacks). 
+
+enhanced_app
+
+EnhancedAnalyzer — builds a topic-focused prompt, filters content for relevance, invokes the LLM, parses JSON output, and returns summary/key_topics/insights/roadmap/questions/recommendations. 
+
+enhanced_app
+
+KnowledgeGraphGenerator — asks the LLM to extract entities/relationships (JSON), cleans & validates them, builds a NetworkX graph and renders via pyvis (with fallback text view). 
+
+enhanced_app
+
+ConversationalBot — attempts to create a FAISS vectorstore from analyzed docs for semantic QA (ConversationalRetrievalChain), otherwise falls back to a context-based LLM prompt using the analysis summary. 
+
+enhanced_app
+
+ReportGenerator — composes a PDF (reportlab) with metadata, executive summary, key topics and insights and provides downloads for PDF/JSON. 
+
+enhanced_app
+
+Embedding & LLM strategy: Uses Groq (ChatGroq) as the LLM and prefers Google embeddings (Google Generative API) if a valid GOOGLE_API_KEY is present; otherwise it falls back to local Sentence-Transformer embeddings (class LocalEmbeddings) for FAISS. The code uses a ThreadSafeGoogleEmbeddings wrapper for cloud embeddings with graceful fallbacks to local models on quota or config issues. 
+
+enhanced_app
+
+UI / Flow: Streamlit UI with tabs — Multi-Source Input → Analysis → Knowledge Graph → Chat → Reports. After analyzing, the app stores analysis_data and documents in st.session_state so the chatbot and report generator use the same context. 
+
+enhanced_app
+
+Setup & required keys: .env controls GROQ_API_KEY (required for LLM) and GOOGLE_API_KEY (optional — for cloud embeddings). There’s a helper setup_api_keys.py for interactive .env creation/validation. Example .env and notes are in the repo. If Google key absent, app automatically uses local embeddings.
+
+How to run: install dependencies from requirements.txt, set .env with GROQ_API_KEY (and optionally GOOGLE_API_KEY), then streamlit run enhanced_app.py. setup_api_keys.py can assist initially.
+
+Outputs & exports: JSON analysis object (summary, key_topics, insights, roadmap, questions, recommendations, sentiment & relevance scores) and downloadable PDF/JSON reports. Chat returns answers either via semantic retrieval (vectorstore) or via LLM with the analysis context.
+
+Failures / fallbacks noted in code:
+
+If Google embeddings fail (missing key, quota, or event loop problems), app falls back to local SentenceTransformer embeddings. 
+
+enhanced_app
+
+YouTube extraction has multiple strategies (metadata scraping, then minimal fallback). If transcript libraries are missing, it still attempts metadata; if all fail it returns a minimal reference doc. 
+
+enhanced_app
+
+LLM responses are parsed robustly (tries direct JSON, codeblock JSON, regex extraction, then a fallback text-derived summary) to handle malformed LLM outputs. 
+
+enhanced_app
+
+Quick pasteable “what it does / how to use” (one short paragraph):
+This repo provides a Streamlit-based AI research assistant that accepts website URLs, YouTube links, PDFs, or text; extracts and chunks content; runs a topic-focused LLM analysis (summary, insights, roadmap, questions, sentiment & relevance); creates a knowledge graph of extracted entities/relationships; enables a topic-restricted conversational chatbot backed by FAISS semantic retrieval (or a context LLM fallback); and exports a professional PDF/JSON report. Configure GROQ_API_KEY in .env (Google embeddings optional), install requirements, then streamlit run enhanced_app.py.
+
+analyze the content 
+using this we're gonna work on something else 
+
+
+
+
+NON PLAGARISED 
+GIVE ME THE CONTENT ACCORDING TO MY PROJECT 
+CONTENT SHOULD CONTAIN THE EXACT AMOUNT OF WORDS WITH EQUAL AMOUNT OF SPACE OCCUPANCY WHERE IT SHOULDN'T AFFECT THE OTHER PART OF THE WORD DOCUMENT
